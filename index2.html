@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>OpenAuto — Sri Lanka's Complete Automotive Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#0A0D12;--ink2:#111620;--ink3:#181F2B;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.11);
+  --txt:#E8EDF4;--muted:#7A8799;--dim:#3A4655;
+  --A:#F5400A;--A2:#FF7A3C;--AG:rgba(245,64,10,.25);
+  --E:#00C8FF;--E2:#00F5A0;--EG:rgba(0,200,255,.22);
+  --P:var(--A);--P2:var(--A2);--PG:var(--AG);
+}
+.ev-mode{--P:var(--E);--P2:var(--E2);--PG:var(--EG);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--ink);color:var(--txt);overflow-x:hidden;line-height:1.6;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-thumb{background:var(--P);border-radius:2px;}
+a{text-decoration:none;color:inherit;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:999;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:rgba(10,13,18,.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+.logo{display:flex;align-items:center;gap:11px;}
+.logo-mark{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--A),var(--A2));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:.78rem;font-weight:800;color:#fff;letter-spacing:.02em;transition:background .5s;}
+.ev-mode .logo-mark{background:linear-gradient(135deg,var(--E),var(--E2));}
+.logo-name{font-family:'Syne',sans-serif;font-size:1.35rem;font-weight:800;letter-spacing:-.01em;}
+.logo-name em{font-style:normal;color:var(--P);transition:color .5s;}
+.nav-mid{display:flex;gap:4px;list-style:none;}
+.nav-mid a{font-size:.82rem;font-weight:500;color:var(--muted);padding:7px 13px;border-radius:7px;transition:all .2s;letter-spacing:.01em;}
+.nav-mid a:hover{color:var(--txt);background:rgba(255,255,255,.05);}
+.mode-pill{display:flex;background:var(--ink3);border:1px solid var(--border2);border-radius:40px;padding:3px;gap:2px;}
+.mp-btn{padding:6px 18px;border-radius:36px;border:none;cursor:pointer;font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;background:transparent;color:var(--muted);transition:all .35s;letter-spacing:.03em;}
+.mp-auto{background:linear-gradient(135deg,var(--A),var(--A2));color:#fff;box-shadow:0 0 18px var(--AG);}
+.mp-ev{background:linear-gradient(135deg,var(--E),var(--E2));color:#0A0D12;box-shadow:0 0 18px var(--EG);}
+
+.ticker{position:fixed;top:68px;left:0;right:0;z-index:998;background:var(--ink2);border-bottom:1px solid var(--border);overflow:hidden;height:36px;display:flex;align-items:center;}
+.mq-track{display:flex;width:max-content;animation:mq 52s linear infinite;}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq-item{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:0 28px;border-right:1px solid var(--border);display:flex;align-items:center;gap:10px;height:36px;white-space:nowrap;}
+.mq-dot{width:4px;height:4px;border-radius:50%;background:var(--P);transition:background .5s;}
+
+.wrap{max-width:1280px;margin:0 auto;}
+section{padding:96px 48px;}
+.label{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--P);margin-bottom:14px;transition:color .5s;}
+.h2{font-family:'Syne',sans-serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:800;text-transform:uppercase;letter-spacing:-.015em;line-height:1.05;}
+.h3{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;text-transform:uppercase;letter-spacing:-.01em;}
+.sub{color:var(--muted);font-size:1rem;max-width:540px;font-weight:400;line-height:1.75;margin-bottom:52px;}
+.accent{color:var(--P);transition:color .5s;}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:9px;border:none;cursor:pointer;font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;transition:all .3s;}
+.btn-p{background:linear-gradient(135deg,var(--P),var(--P2));color:#fff;box-shadow:0 0 28px var(--PG);}
+.ev-mode .btn-p{color:#0A0D12;}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 10px 36px var(--PG);}
+.btn-o{background:transparent;border:1px solid var(--border2);color:var(--txt);}
+.btn-o:hover{border-color:var(--P);color:var(--P);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:0 48px;position:relative;overflow:hidden;}
+.hero-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 55% 55% at 72% 48%,var(--AG),transparent 65%),radial-gradient(ellipse 35% 35% at 18% 75%,rgba(245,64,10,.04),transparent);transition:all 1s;}
+.ev-mode .hero-glow{background:radial-gradient(ellipse 55% 55% at 72% 48%,var(--EG),transparent 65%),radial-gradient(ellipse 35% 35% at 18% 75%,rgba(0,200,255,.04),transparent);}
+.hero-lines{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 90% 90% at 50% 50%,black,transparent);}
+.hero-body{position:relative;z-index:2;max-width:680px;animation:up .85s ease both;}
+@keyframes up{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:translateY(0)}}
+.hero-pill{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(245,64,10,.35);background:rgba(245,64,10,.08);padding:6px 16px;border-radius:40px;margin-bottom:32px;font-size:.75rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--A);transition:all .5s;}
+.ev-mode .hero-pill{border-color:rgba(0,200,255,.35);background:rgba(0,200,255,.08);color:var(--E);}
+.hero-pill .pd{width:7px;height:7px;border-radius:50%;background:var(--P);animation:pulse 1.6s infinite;transition:background .5s;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
+.h1{font-family:'Syne',sans-serif;font-size:clamp(3rem,6.5vw,6rem);font-weight:800;line-height:.96;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:26px;}
+.ghost{-webkit-text-stroke:1.5px rgba(255,255,255,.12);color:transparent;}
+.hero p{color:var(--muted);font-size:1.08rem;max-width:500px;margin-bottom:42px;line-height:1.75;}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;}
+.hero-float{position:absolute;right:60px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:16px;z-index:2;}
+.hf-card{background:var(--ink2);border:1px solid var(--border);border-radius:14px;padding:18px 22px;min-width:138px;animation:up 1s ease both;}
+.hf-card:nth-child(2){animation-delay:.12s;}.hf-card:nth-child(3){animation-delay:.24s;}.hf-card:nth-child(4){animation-delay:.36s;}
+.hf-num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--P);line-height:1;transition:color .5s;}
+.hf-lbl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:5px;}
+
+/* STRIPE */
+.stripe{background:var(--ink2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:0 48px;}
+.stripe-tabs{max-width:1280px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;}
+.stripe-tabs::-webkit-scrollbar{display:none;}
+.st{padding:20px 26px;cursor:pointer;white-space:nowrap;font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border-bottom:3px solid transparent;transition:all .25s;display:flex;align-items:center;gap:9px;}
+.st.on{color:var(--txt);border-bottom-color:var(--P);}
+.st:hover{color:var(--txt);}
+.st-dot{width:7px;height:7px;border-radius:50%;background:var(--dim);transition:background .3s;}
+.st.on .st-dot{background:var(--P);}
+
+/* GRIDS */
+.g3{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:18px;}
+.g4{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;}
+
+/* SERVICE CARD */
+.sc{background:var(--ink2);border:1px solid var(--border);border-radius:15px;padding:28px;position:relative;overflow:hidden;transition:all .3s;}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--P),transparent);opacity:0;transition:opacity .3s;}
+.sc:hover{border-color:var(--border2);transform:translateY(-5px);}
+.sc:hover::before{opacity:1;}
+.sc-ico{width:50px;height:50px;border-radius:12px;background:rgba(245,64,10,.09);border:1px solid rgba(245,64,10,.18);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:18px;transition:all .5s;}
+.ev-mode .sc-ico{background:rgba(0,200,255,.09);border-color:rgba(0,200,255,.18);}
+.sc h4{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:9px;}
+.sc p{font-size:.85rem;color:var(--muted);line-height:1.65;}
+.sc-tag{display:inline-block;margin-top:14px;padding:3px 11px;border-radius:5px;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(245,64,10,.1);color:var(--P);border:1px solid rgba(245,64,10,.2);transition:all .5s;}
+.ev-mode .sc-tag{background:rgba(0,200,255,.1);border-color:rgba(0,200,255,.2);}
+
+/* BIZ CARD */
+.bc{background:var(--ink3);border:1px solid var(--border);border-radius:15px;padding:28px;transition:all .3s;}
+.bc:hover{border-color:var(--border2);transform:translateY(-4px);}
+.bc-ico{font-size:2rem;margin-bottom:14px;}
+.bc h4{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--P);margin-bottom:10px;transition:color .5s;}
+.bc p{font-size:.84rem;color:var(--muted);line-height:1.65;}
+.bc ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:7px;}
+.bc li{font-size:.82rem;color:var(--muted);display:flex;align-items:flex-start;gap:9px;}
+.bc li::before{content:'→';color:var(--P);font-size:.78rem;flex-shrink:0;margin-top:2px;transition:color .5s;}
+
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;position:relative;}
+.steps::before{content:'';position:absolute;top:34px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--P),transparent);transition:background .5s;}
+.step{text-align:center;padding:0 18px;}
+.step-n{width:68px;height:68px;border-radius:50%;margin:0 auto 18px;background:var(--ink2);border:2px solid var(--P);display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:1.1rem;color:var(--P);position:relative;z-index:1;box-shadow:0 0 22px var(--PG);transition:all .5s;}
+.step-t{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;text-transform:uppercase;margin-bottom:8px;}
+.step-d{font-size:.82rem;color:var(--muted);}
+
+/* REGION */
+.region-wrap{background:var(--ink2);border:1px solid var(--border);border-radius:18px;padding:32px;}
+.rz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;}
+.rz{background:var(--ink3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center;cursor:pointer;transition:all .3s;}
+.rz:hover,.rz.on{border-color:var(--P);background:rgba(245,64,10,.05);}
+.ev-mode .rz:hover,.ev-mode .rz.on{background:rgba(0,200,255,.05);}
+.rz-name{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;text-transform:uppercase;}
+.rz-ct{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--P);margin-top:3px;transition:color .5s;}
+
+/* FRANCHISE */
+.fran-split{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start;}
+.fran-feats{display:flex;flex-direction:column;gap:14px;}
+.ff{display:flex;gap:16px;padding:20px;background:var(--ink2);border:1px solid var(--border);border-radius:12px;transition:all .3s;align-items:flex-start;}
+.ff:hover{border-color:var(--border2);}
+.ff-ico{width:44px;height:44px;border-radius:10px;flex-shrink:0;background:rgba(245,64,10,.09);border:1px solid rgba(245,64,10,.18);display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all .5s;}
+.ev-mode .ff-ico{background:rgba(0,200,255,.09);border-color:rgba(0,200,255,.18);}
+.ff h5{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-bottom:5px;}
+.ff p{font-size:.83rem;color:var(--muted);}
+
+/* COMMUNITY */
+.comm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;}
+.cm{background:var(--ink3);border:1px solid var(--border);border-radius:13px;padding:24px;text-align:center;transition:all .3s;}
+.cm:hover{transform:translateY(-4px);border-color:var(--border2);}
+.cm-ico{font-size:2rem;margin-bottom:13px;}
+.cm h5{font-family:'Syne',sans-serif;font-size:.92rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-bottom:8px;}
+.cm p{font-size:.8rem;color:var(--muted);}
+
+/* EV BANNER */
+.ev-banner{background:linear-gradient(135deg,rgba(0,200,255,.07),rgba(0,245,160,.04));border:1px solid rgba(0,200,255,.18);border-radius:22px;padding:56px;position:relative;overflow:hidden;display:flex;gap:52px;align-items:center;}
+.ev-banner::before{content:'';position:absolute;top:-40%;right:-6%;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(0,200,255,.1),transparent 62%);}
+.ev-badge-main{background:linear-gradient(135deg,var(--E),var(--E2));color:#0A0D12;padding:9px 22px;border-radius:40px;font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;display:inline-block;margin-bottom:18px;letter-spacing:.04em;}
+
+/* PRICING */
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:18px;}
+.plan{background:var(--ink2);border:1px solid var(--border);border-radius:18px;padding:34px;position:relative;transition:all .3s;}
+.plan.best{border-color:var(--P);box-shadow:0 0 40px var(--PG);}
+.plan:hover{transform:translateY(-4px);}
+.plan-badge{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--P);color:#fff;font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 16px;border-radius:0 0 8px 8px;transition:background .5s;}
+.ev-mode .plan-badge{color:#0A0D12;}
+.plan-name{font-family:'DM Mono',monospace;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.plan-price{font-family:'Syne',sans-serif;font-size:2.8rem;font-weight:800;margin-bottom:22px;}
+.plan-price span{font-size:.9rem;color:var(--muted);font-weight:400;}
+.plan-feats{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:28px;}
+.plan-feats li{font-size:.84rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start;}
+.plan-feats li::before{content:'✓';color:var(--P);font-weight:700;flex-shrink:0;transition:color .5s;}
+
+/* CTA */
+.cta-block{text-align:center;background:var(--ink2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:96px 48px;position:relative;overflow:hidden;}
+.cta-block::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 70% at 50% 50%,var(--PG),transparent 70%);transition:all .5s;}
+.cta-block .wrap{position:relative;z-index:1;}
+.app-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:38px;}
+.app-card{display:flex;align-items:center;gap:12px;background:var(--ink3);border:1px solid var(--border);border-radius:12px;padding:14px 22px;transition:all .3s;}
+.app-card:hover{border-color:var(--P);}
+.app-ico{font-size:1.7rem;}
+.app-txt .sm{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;}
+.app-txt .lg{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;}
+
+/* FOOTER */
+footer{padding:60px 48px 28px;border-top:1px solid var(--border);}
+.foot-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:36px;margin-bottom:44px;}
+.foot-brand p{font-size:.84rem;color:var(--muted);margin-top:14px;line-height:1.7;max-width:280px;}
+.foot-socials{display:flex;gap:10px;margin-top:18px;}
+.soc{width:32px;height:32px;border-radius:8px;background:var(--ink2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:all .2s;}
+.soc:hover{border-color:var(--P);color:var(--P);}
+.foot-col h6{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.foot-col li a{font-size:.84rem;color:var(--dim);transition:color .2s;}
+.foot-col li a:hover{color:var(--txt);}
+.foot-bar{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:22px;border-top:1px solid var(--border);font-size:.76rem;color:var(--dim);flex-wrap:wrap;gap:12px;}
+.foot-certs{display:flex;gap:8px;flex-wrap:wrap;}
+.cert{padding:3px 10px;border-radius:4px;background:rgba(255,255,255,.03);border:1px solid var(--border);font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.07em;}
+
+.dark-s{background:var(--ink2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+
+@media(max-width:960px){
+  nav{padding:0 20px;}.nav-mid{display:none;}
+  section{padding:68px 20px;}.hero{padding:0 20px;}.hero-float{display:none;}
+  .fran-split{grid-template-columns:1fr;}.foot-grid{grid-template-columns:1fr 1fr;}
+  .ev-banner{flex-direction:column;padding:36px 24px;}.steps::before{display:none;}
+  footer{padding:50px 20px 24px;}.stripe{padding:0 20px;}.cta-block{padding:68px 20px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="logo-mark" id="lm">OA</div>
+    <span class="logo-name">Open<em id="le">Auto</em></span>
+  </div>
+  <ul class="nav-mid">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#market">Marketplace</a></li>
+    <li><a href="#finance">Finance</a></li>
+    <li><a href="#network">Network</a></li>
+    <li><a href="#ev">OpenEV</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+  <div class="mode-pill">
+    <button class="mp-btn mp-auto" id="bA" onclick="mode('auto')">⚙ OpenAuto</button>
+    <button class="mp-btn" id="bE" onclick="mode('ev')">⚡ OpenEV</button>
+  </div>
+</nav>
+
+<div class="ticker" style="margin-top:68px">
+  <div class="mq-track" id="mq">
+    <div class="mq-item"><span class="mq-dot"></span>New & Used Vehicle Sales</div>
+    <div class="mq-item"><span class="mq-dot"></span>Parts Marketplace</div>
+    <div class="mq-item"><span class="mq-dot"></span>Service Booking</div>
+    <div class="mq-item"><span class="mq-dot"></span>Vehicle Auctions</div>
+    <div class="mq-item"><span class="mq-dot"></span>Installment Plans</div>
+    <div class="mq-item"><span class="mq-dot"></span>Dealership Network</div>
+    <div class="mq-item"><span class="mq-dot"></span>Insurance Hub</div>
+    <div class="mq-item"><span class="mq-dot"></span>Leasing & Subscriptions</div>
+    <div class="mq-item"><span class="mq-dot"></span>Roadside Assistance 24/7</div>
+    <div class="mq-item"><span class="mq-dot"></span>Driving Schools</div>
+    <div class="mq-item"><span class="mq-dot"></span>EV Charging Network</div>
+    <div class="mq-item"><span class="mq-dot"></span>Fleet Management</div>
+    <div class="mq-item"><span class="mq-dot"></span>Vehicle Inspection Reports</div>
+    <div class="mq-item"><span class="mq-dot"></span>Import Facilitation</div>
+    <div class="mq-item"><span class="mq-dot"></span>New & Used Vehicle Sales</div>
+    <div class="mq-item"><span class="mq-dot"></span>Parts Marketplace</div>
+    <div class="mq-item"><span class="mq-dot"></span>Service Booking</div>
+    <div class="mq-item"><span class="mq-dot"></span>Vehicle Auctions</div>
+    <div class="mq-item"><span class="mq-dot"></span>Installment Plans</div>
+    <div class="mq-item"><span class="mq-dot"></span>Dealership Network</div>
+    <div class="mq-item"><span class="mq-dot"></span>Insurance Hub</div>
+    <div class="mq-item"><span class="mq-dot"></span>Leasing & Subscriptions</div>
+    <div class="mq-item"><span class="mq-dot"></span>Roadside Assistance 24/7</div>
+    <div class="mq-item"><span class="mq-dot"></span>Driving Schools</div>
+    <div class="mq-item"><span class="mq-dot"></span>EV Charging Network</div>
+    <div class="mq-item"><span class="mq-dot"></span>Fleet Management</div>
+    <div class="mq-item"><span class="mq-dot"></span>Vehicle Inspection Reports</div>
+    <div class="mq-item"><span class="mq-dot"></span>Import Facilitation</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-body">
+    <div class="hero-pill" id="hp"><span class="pd"></span><span id="pt">Sri Lanka's #1 Automotive Platform</span></div>
+    <h1 class="h1"><span class="accent" id="hw">Drive</span><br><span class="ghost">Smarter.</span><br><span>Go Further.</span></h1>
+    <p id="hd">The complete automotive ecosystem for Sri Lanka — buy, sell, service, finance, insure, and manage every vehicle need in one place. Built for drivers, dealers, and businesses ready to grow.</p>
+    <div class="hero-cta">
+      <a href="#services" class="btn btn-p">Get Started Free →</a>
+      <a href="#services" class="btn btn-o">Explore Platform</a>
+    </div>
+  </div>
+  <div class="hero-float">
+    <div class="hf-card"><div class="hf-num">18K+</div><div class="hf-lbl">Spare Parts</div></div>
+    <div class="hf-card"><div class="hf-num">6,200</div><div class="hf-lbl">Mechanics</div></div>
+    <div class="hf-card"><div class="hf-num">480+</div><div class="hf-lbl">Dealerships</div></div>
+    <div class="hf-card"><div class="hf-num">340+</div><div class="hf-lbl">EV Stations</div></div>
+  </div>
+</section>
+
+<!-- STRIPE -->
+<div class="stripe">
+  <div class="stripe-tabs">
+    <div class="st on"><span class="st-dot"></span>Automotive</div>
+    <div class="st"><span class="st-dot"></span>Electric Vehicles</div>
+    <div class="st"><span class="st-dot"></span>Finance & Leasing</div>
+    <div class="st"><span class="st-dot"></span>Dealerships</div>
+    <div class="st"><span class="st-dot"></span>Fleet & Business</div>
+    <div class="st"><span class="st-dot"></span>Insurance</div>
+    <div class="st"><span class="st-dot"></span>Auctions</div>
+    <div class="st"><span class="st-dot"></span>Driving Schools</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="label">// Core Services</div>
+    <h2 class="h2" style="margin-bottom:16px">Everything Your<br>Vehicle Needs</h2>
+    <p class="sub">From buying your first car to booking a mechanic, comparing insurance, or growing your dealership — OpenAuto brings every automotive service under one roof.</p>
+    <div class="g3">
+      <div class="sc"><div class="sc-ico">🚗</div><h4>New Vehicle Sales</h4><p>Browse new cars, vans, and motorcycles from all major brands. Compare models, book test drives, and purchase from authorised dealers across Sri Lanka.</p><span class="sc-tag">Buy New</span></div>
+      <div class="sc"><div class="sc-ico">🔄</div><h4>Used Vehicle Market</h4><p>Thousands of verified pre-owned vehicles with full inspection reports, history records, and ownership documentation. Buy confidently at the right market price.</p><span class="sc-tag">Buy Used</span></div>
+      <div class="sc"><div class="sc-ico">🔩</div><h4>Spare Parts Marketplace</h4><p>Genuine OEM and quality aftermarket parts from verified suppliers. Compare prices across all brands and dealers, order online, and get delivered anywhere in Sri Lanka.</p><span class="sc-tag">Parts</span></div>
+      <div class="sc"><div class="sc-ico">👨‍🔧</div><h4>Freelance Mechanics</h4><p>Hire verified, rated independent mechanics for home visits or at your preferred workshop. Transparent fixed pricing, live booking, and a digital job card for every visit.</p><span class="sc-tag">On-Demand</span></div>
+      <div class="sc"><div class="sc-ico">🏭</div><h4>Authorised Service Centres</h4><p>Book at brand-authorised centres and certified workshops. View live slot availability, service packages, and your full service history all in one place.</p><span class="sc-tag">Certified</span></div>
+      <div class="sc"><div class="sc-ico">📅</div><h4>Service Booking</h4><p>Book any service — oil changes, full services, body repairs — in seconds. Receive instant confirmation by WhatsApp and SMS with no paperwork required.</p><span class="sc-tag">Booking</span></div>
+      <div class="sc"><div class="sc-ico">🛡</div><h4>Motor Insurance Hub</h4><p>Compare, buy, and renew motor insurance from every major Sri Lankan insurer. Side-by-side pricing with digital policy delivery and claim filing.</p><span class="sc-tag">Insurance</span></div>
+      <div class="sc"><div class="sc-ico">🆘</div><h4>Roadside Assistance</h4><p>24/7 breakdown support island-wide. Towing, tyre change, fuel delivery, battery jump-start, and lockout service — tracked from dispatch to arrival.</p><span class="sc-tag">24/7 SOS</span></div>
+      <div class="sc"><div class="sc-ico">🔍</div><h4>Pre-Purchase Inspection</h4><p>Book certified inspectors before buying any used vehicle. A detailed 150-point written report covering body, engine, brakes, tyres, electrics, and interior.</p><span class="sc-tag">Inspection</span></div>
+      <div class="sc"><div class="sc-ico">📍</div><h4>Live Location Map</h4><p>Find the nearest mechanics, workshops, parts shops, fuel stations, tyre centres, and EV charging points across all 25 Sri Lankan districts on a live map.</p><span class="sc-tag">Live Map</span></div>
+      <div class="sc"><div class="sc-ico">🚙</div><h4>Vehicle Rental</h4><p>Rent daily, weekly, or monthly from private owners, rental agencies, and corporate fleets. Self-drive or chauffeur-driven options available island-wide.</p><span class="sc-tag">Rental</span></div>
+      <div class="sc"><div class="sc-ico">🎓</div><h4>Driving Schools</h4><p>Find accredited driving schools by district. Compare lesson packages, read instructor reviews, and book theory or practical tests directly through the platform.</p><span class="sc-tag">Licensing</span></div>
+      <div class="sc"><div class="sc-ico">🏆</div><h4>Instant Vehicle Valuation</h4><p>Get a market-rate valuation for any vehicle based on live sales data across Sri Lanka. Useful for selling, insuring, trade-in negotiations, or estate purposes.</p><span class="sc-tag">Valuation</span></div>
+      <div class="sc"><div class="sc-ico">🎨</div><h4>Accessories & Upgrades</h4><p>Browse and buy genuine and aftermarket accessories — seat covers, sound systems, alloy wheels, body kits, roof racks, window tints and more from verified sellers.</p><span class="sc-tag">Accessories</span></div>
+      <div class="sc"><div class="sc-ico">🔋</div><h4>Mobile Tyre & Battery</h4><p>Tyre and battery replacement that comes to your home or office. Choose your brand, select a time, and a certified fitter arrives at your door.</p><span class="sc-tag">Mobile</span></div>
+      <div class="sc"><div class="sc-ico">🧹</div><h4>Car Wash & Detailing</h4><p>On-demand car wash and full detailing at your doorstep. Choose from a quick wash to full valet, ceramic coating, and professional paint correction packages.</p><span class="sc-tag">Grooming</span></div>
+      <div class="sc"><div class="sc-ico">⭐</div><h4>Ratings & Reviews</h4><p>Every mechanic, workshop, and dealer is rated by real verified customers. Transparent star ratings, photos, pricing feedback, and response time scores.</p><span class="sc-tag">Trust</span></div>
+      <div class="sc"><div class="sc-ico">📋</div><h4>Annual Maintenance Plans</h4><p>Subscribe to a yearly package with scheduled services, priority booking, and fixed discounted rates at partner workshops — no surprise bills, ever.</p><span class="sc-tag">Subscription</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="dark-s">
+  <div class="wrap">
+    <div class="label" style="text-align:center">// How It Works</div>
+    <h2 class="h2" style="text-align:center;margin-bottom:14px">Ready in Minutes</h2>
+    <p class="sub" style="text-align:center;margin:0 auto 56px">No complicated setup. No paperwork. Register, add your vehicle, and access every service instantly.</p>
+    <div class="steps">
+      <div class="step"><div class="step-n">01</div><div class="step-t">Register Free</div><p class="step-d">Sign up with your NIC or business registration. Instant account activation, no upfront fee.</p></div>
+      <div class="step"><div class="step-n">02</div><div class="step-t">Add Your Vehicle</div><p class="step-d">Enter your registration number. Vehicle details auto-populate from our national vehicle database.</p></div>
+      <div class="step"><div class="step-n">03</div><div class="step-t">Browse & Book</div><p class="step-d">Find parts, services, or dealers near you. Confirm bookings in seconds. Pay online or in person.</p></div>
+      <div class="step"><div class="step-n">04</div><div class="step-t">Track & Manage</div><p class="step-d">Your full service history, insurance status, renewal dates, and spending in one clean dashboard.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKETPLACE -->
+<section id="market">
+  <div class="wrap">
+    <div class="label">// Buy & Sell</div>
+    <h2 class="h2" style="margin-bottom:16px">Sri Lanka's Biggest<br>Vehicle Marketplace</h2>
+    <p class="sub">From brand new showroom vehicles to pre-owned gems and live auctions — the most trusted platform to buy and sell vehicles in Sri Lanka.</p>
+    <div class="g3">
+      <div class="sc"><div class="sc-ico">🏪</div><h4>Showroom Listings</h4><p>Every authorised dealer showroom listed with live inventory. Filter by brand, body type, price, fuel type, and district to find your ideal vehicle fast.</p><span class="sc-tag">New Cars</span></div>
+      <div class="sc"><div class="sc-ico">🤝</div><h4>Private Seller Listings</h4><p>Individuals list their vehicle with photos and a fair asking price. Buyers get verified seller profiles, ownership records, and escrow payment protection for safe transactions.</p><span class="sc-tag">Used Cars</span></div>
+      <div class="sc"><div class="sc-ico">🔨</div><h4>Live Vehicle Auctions</h4><p>Transparent online auctions for repossessed, trade-in, and fleet vehicles. Register, bid, and win — run in partnership with verified auction houses across Sri Lanka.</p><span class="sc-tag">Auctions</span></div>
+      <div class="sc"><div class="sc-ico">↔️</div><h4>Trade-In Programme</h4><p>Get an instant online valuation for your current vehicle and trade it in against a new purchase at any partner dealership. Seamless, fast, and always fair-market priced.</p><span class="sc-tag">Trade-In</span></div>
+      <div class="sc"><div class="sc-ico">🏛️</div><h4>Classic & Collectors Market</h4><p>A curated section for vintage, classic, and rare imported vehicles with specialist valuations, restoration partners, and a passionate buyer community.</p><span class="sc-tag">Classic</span></div>
+      <div class="sc"><div class="sc-ico">🚐</div><h4>Commercial Vehicles</h4><p>Buy and sell lorries, buses, vans, and heavy equipment. Access commercial financing, operator permit guidance, and fleet leasing options in one dedicated section.</p><span class="sc-tag">Commercial</span></div>
+      <div class="sc"><div class="sc-ico">🌐</div><h4>Import Facilitation</h4><p>Import from Japan, UK, Singapore, or India with step-by-step support. Partner clearing agents, duty calculators, registration guidance, and import finance all in one place.</p><span class="sc-tag">Import</span></div>
+      <div class="sc"><div class="sc-ico">📰</div><h4>Price Watch Alerts</h4><p>Set alerts for specific vehicles and receive a notification the moment a matching listing appears within your budget and preferred location. Never miss the right deal.</p><span class="sc-tag">Alerts</span></div>
+      <div class="sc"><div class="sc-ico">🔎</div><h4>Side-by-Side Comparison</h4><p>Compare up to four vehicles simultaneously on specs, total ownership cost, insurance rates, service costs, and resale value history before making your final decision.</p><span class="sc-tag">Comparison</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCE -->
+<section class="dark-s" id="finance">
+  <div class="wrap">
+    <div class="label">// Financial Services</div>
+    <h2 class="h2" style="margin-bottom:16px">Drive Now,<br>Pay Smarter</h2>
+    <p class="sub">A complete financial ecosystem built around vehicle ownership — loans, leasing, investments, insurance, and a digital wallet all in one platform.</p>
+    <div class="g4">
+      <div class="bc"><div class="bc-ico">💳</div><h4>Hire Purchase & EMI</h4><p>Flexible monthly payment plans for vehicles, parts, and services through partner banks and finance companies.</p><ul><li>3 to 60 month tenures</li><li>0% interest on select partners</li><li>Instant NIC-based approval</li><li>12 major banks integrated</li></ul></div>
+      <div class="bc"><div class="bc-ico">🏦</div><h4>Vehicle Loans</h4><p>New and used vehicle financing arranged with the best available rates from 14 banking and leasing partners.</p><ul><li>New, used & imported vehicles</li><li>Online application & approval</li><li>Competitive interest rates</li><li>Balloon payment options</li></ul></div>
+      <div class="bc"><div class="bc-ico">🔁</div><h4>Leasing & Subscriptions</h4><p>Monthly all-inclusive vehicle subscriptions and operating leases for individuals and businesses who prefer flexibility over ownership.</p><ul><li>All-inclusive monthly fee</li><li>Swap vehicles every 12 months</li><li>Maintenance-included options</li><li>Ideal for corporates & SMEs</li></ul></div>
+      <div class="bc"><div class="bc-ico">📈</div><h4>Vehicle Investment</h4><p>Invest in fractional ownership of income-earning commercial fleets and collect monthly returns without owning a vehicle outright.</p><ul><li>From Rs. 10,000 minimum</li><li>8–18% projected annual returns</li><li>SEC-compliant structures</li><li>Monthly dividend payouts</li></ul></div>
+      <div class="bc"><div class="bc-ico">🛡</div><h4>Insurance Marketplace</h4><p>Compare motor insurance from every Sri Lankan insurer side-by-side. Purchase, renew, and file claims digitally without any office visits.</p><ul><li>All major insurers listed</li><li>Instant premium calculator</li><li>One-click annual renewal</li><li>Digital claims submission</li></ul></div>
+      <div class="bc"><div class="bc-ico">💰</div><h4>OpenWallet</h4><p>Your OpenAuto digital wallet for all platform transactions. Earn cashback, loyalty points, and track your full automotive spending history.</p><ul><li>Cashback on every purchase</li><li>AutoPoints rewards programme</li><li>Bank-level security</li><li>Split payments & group pay</li></ul></div>
+      <div class="bc"><div class="bc-ico">📊</div><h4>Fleet Finance</h4><p>Bulk vehicle financing, fleet insurance discounts, and tax advisory for businesses operating five or more vehicles.</p><ul><li>Group purchase pricing</li><li>Fleet insurance package rates</li><li>Tax depreciation advisory</li><li>Dedicated relationship manager</li></ul></div>
+      <div class="bc"><div class="bc-ico">🧾</div><h4>Parts Buy Now Pay Later</h4><p>Purchase spare parts on credit with up to six months to pay — ideal for workshops managing cash flow between jobs.</p><ul><li>Credit limits up to Rs. 500,000</li><li>Interest-free 30-day option</li><li>3 or 6 month instalments</li><li>Automatic invoice matching</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEALER & FRANCHISE -->
+<section id="network">
+  <div class="wrap">
+    <div class="label">// Business Network</div>
+    <h2 class="h2" style="margin-bottom:16px">Dealership &<br>Franchise Network</h2>
+    <p class="sub">A four-tier franchise model that empowers entrepreneurs and corporations to own, operate, and grow under the OpenAuto brand — from district level all the way to entire countries.</p>
+    <div class="fran-split">
+      <div>
+        <div class="region-wrap">
+          <div class="label" style="margin-bottom:6px">// Province Coverage</div>
+          <p style="font-family:'DM Mono',monospace;font-size:.7rem;color:var(--muted);margin-bottom:16px">9 PROVINCES · 25 DISTRICTS · 4 FRANCHISE TIERS</p>
+          <div class="rz-grid">
+            <div class="rz on"><div class="rz-name">Western</div><div class="rz-ct">142 Dealers</div></div>
+            <div class="rz"><div class="rz-name">Central</div><div class="rz-ct">67 Dealers</div></div>
+            <div class="rz"><div class="rz-name">Southern</div><div class="rz-ct">54 Dealers</div></div>
+            <div class="rz"><div class="rz-name">Northern</div><div class="rz-ct">38 Dealers</div></div>
+            <div class="rz"><div class="rz-name">Eastern</div><div class="rz-ct">41 Dealers</div></div>
+            <div class="rz"><div class="rz-name">Sabaragamuwa</div><div class="rz-ct">49 Dealers</div></div>
+            <div class="rz"><div class="rz-name">North Western</div><div class="rz-ct">55 Dealers</div></div>
+            <div class="rz"><div class="rz-name">North Central</div><div class="rz-ct">32 Dealers</div></div>
+            <div class="rz"><div class="rz-name">Uva</div><div class="rz-ct">29 Dealers</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="fran-feats">
+        <div class="ff"><div class="ff-ico">🌍</div><div><h5>Country Franchise</h5><p>Exclusive national operating rights. Full platform licence, brand kit, and headquarters support to launch OpenAuto in a new country.</p></div></div>
+        <div class="ff"><div class="ff-ico">🏆</div><div><h5>Province Master Franchise</h5><p>Province-level rights with authority to recruit sub-franchisees. Earn a share of every dealer listing, booking, and sale in your province.</p></div></div>
+        <div class="ff"><div class="ff-ico">🗺</div><div><h5>District Regional Manager</h5><p>Manage all dealers in your district with a dedicated dashboard. Track performance, handle escalations, and grow your district network.</p></div></div>
+        <div class="ff"><div class="ff-ico">🏪</div><div><h5>Authorised Dealer</h5><p>List your showroom, workshop, or parts shop. Access inbound bookings, advertising tools, and a verified business badge trusted by buyers.</p></div></div>
+        <div class="ff"><div class="ff-ico">📦</div><div><h5>Parts Distributor Node</h5><p>Become an official regional parts distributor. Access wholesale pricing, B2B order management, and warehousing support from our logistics team.</p></div></div>
+      </div>
+    </div>
+
+    <div style="margin-top:52px">
+      <h3 class="h3" style="margin-bottom:28px">Dealer Business Tools</h3>
+      <div class="g3">
+        <div class="sc"><div class="sc-ico">📣</div><h4>Dealer Advertising</h4><p>Premium listing placements, featured promotions, and targeted campaigns reaching buyers by district, vehicle interest, and budget range. Fully measurable returns.</p><span class="sc-tag">Marketing</span></div>
+        <div class="sc"><div class="sc-ico">📊</div><h4>Sales Dashboard</h4><p>Real-time view of all enquiries, bookings, test drives, and sales leads. Assign tasks to your team and track conversion rates from first contact to final sale.</p><span class="sc-tag">Management</span></div>
+        <div class="sc"><div class="sc-ico">🤝</div><h4>Customer CRM</h4><p>Manage customer relationships, purchase and service history, follow-up reminders, and personalised promotions — all in one place for better repeat business.</p><span class="sc-tag">CRM</span></div>
+        <div class="sc"><div class="sc-ico">💬</div><h4>Live Chat & Lead Capture</h4><p>Respond to buyer enquiries instantly. All leads are automatically logged, assigned, and tracked so your sales team never loses a potential customer again.</p><span class="sc-tag">Leads</span></div>
+        <div class="sc"><div class="sc-ico">🧾</div><h4>Digital Invoicing</h4><p>Create professional invoices, service job cards, quotations, and receipts digitally. Send to customers via WhatsApp, SMS, or email in under ten seconds.</p><span class="sc-tag">Admin</span></div>
+        <div class="sc"><div class="sc-ico">⭐</div><h4>Reputation Management</h4><p>Monitor your ratings, respond to reviews, and earn Verified badges. Higher-rated dealers receive priority search placement and featured positioning across the platform.</p><span class="sc-tag">Reputation</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLEET -->
+<section class="dark-s">
+  <div class="wrap">
+    <div class="label">// Enterprise Solutions</div>
+    <h2 class="h2" style="margin-bottom:16px">Fleet & Business<br>Management</h2>
+    <p class="sub">From a handful of company vehicles to a nationwide fleet — OpenAuto gives your business the tools to manage, maintain, and maximise every vehicle profitably.</p>
+    <div class="g4">
+      <div class="bc"><div class="bc-ico">🚛</div><h4>Fleet Dashboard</h4><p>Manage your entire fleet from one control panel. View every vehicle's service status, upcoming document renewals, and monthly running costs.</p><ul><li>All vehicle types supported</li><li>Mileage & fuel tracking</li><li>Scheduled maintenance alerts</li><li>Cost-per-vehicle reporting</li></ul></div>
+      <div class="bc"><div class="bc-ico">👤</div><h4>Driver Management</h4><p>Assign vehicles to drivers, manage licences, and handle trip approvals — all paperless and accessible from mobile for field and office teams.</p><ul><li>Digital driver profiles</li><li>Licence renewal reminders</li><li>Trip assignment & approval</li><li>Driver performance scoring</li></ul></div>
+      <div class="bc"><div class="bc-ico">⛽</div><h4>Fuel Card System</h4><p>Issue branded OpenAuto fuel cards accepted at partner stations island-wide. Set limits, get monthly statements, and flag irregular spending automatically.</p><ul><li>Accepted island-wide</li><li>Per-driver spending limits</li><li>Monthly consolidated reports</li><li>Instant spend alerts</li></ul></div>
+      <div class="bc"><div class="bc-ico">📋</div><h4>Compliance Tracker</h4><p>Never miss a revenue licence, emission test, insurance, or permit deadline. Automated alerts sent 30, 14, and 3 days before every expiry.</p><ul><li>All document types tracked</li><li>SMS and email reminders</li><li>Digital document storage</li><li>Renewal booking integration</li></ul></div>
+      <div class="bc"><div class="bc-ico">🔧</div><h4>On-Account Servicing</h4><p>Open a business account at any partner workshop and service your entire fleet on credit. One consolidated monthly invoice across all locations.</p><ul><li>Credit terms up to 60 days</li><li>VAT-compliant invoicing</li><li>All workshop branches covered</li><li>Per-vehicle spend controls</li></ul></div>
+      <div class="bc"><div class="bc-ico">📦</div><h4>Bulk Parts Procurement</h4><p>Business accounts for wholesale parts ordering with negotiated pricing, priority fulfilment, and on-account payment terms for workshops and large fleets.</p><ul><li>Wholesale price access</li><li>Priority stock allocation</li><li>30 and 60 day payment terms</li><li>Single monthly purchase order</li></ul></div>
+      <div class="bc"><div class="bc-ico">🏢</div><h4>Corporate Travel Management</h4><p>Manage company vehicle bookings for staff, client visits, and airport transfers. Centralised billing, approval workflows, and monthly reporting for finance teams.</p><ul><li>Pre-approved driver pool</li><li>Central billing account</li><li>Approval workflow controls</li><li>Exportable expense reports</li></ul></div>
+      <div class="bc"><div class="bc-ico">🌿</div><h4>Green Fleet Advisory</h4><p>Planning to shift your fleet to EV or hybrid? Our advisors help you plan the transition, compare costs, and access available government incentives.</p><ul><li>EV transition roadmapping</li><li>Cost versus saving analysis</li><li>Charging setup guidance</li><li>Government grant facilitation</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- OpenEV -->
+<section id="ev">
+  <div class="wrap">
+    <div class="ev-banner">
+      <div style="flex:1;position:relative;z-index:1;">
+        <span class="ev-badge-main">⚡ OpenEV</span>
+        <h2 class="h2" style="color:var(--E);margin-bottom:16px;">Sri Lanka's<br>EV Ecosystem</h2>
+        <p style="color:var(--muted);font-size:1rem;max-width:460px;line-height:1.75;margin-bottom:30px;">A dedicated sub-platform for electric vehicle owners and businesses. Find chargers, buy EV parts, book EV specialists, plan trips, and access green finance — all in one zero-emission hub.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="#" class="btn" style="background:linear-gradient(135deg,var(--E),var(--E2));color:#0A0D12;box-shadow:0 0 28px var(--EG);">Find Chargers →</a>
+          <a href="#" class="btn btn-o">Learn More</a>
+        </div>
+      </div>
+      <div style="flex:1;min-width:280px;position:relative;z-index:1;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div class="bc" style="background:rgba(0,200,255,.06);border-color:rgba(0,200,255,.2)"><div class="bc-ico">🔌</div><h4 style="color:var(--E)">Charger Finder</h4><p>340+ public & private EV chargers mapped island-wide. Filter by speed, connector, and live availability.</p></div>
+          <div class="bc" style="background:rgba(0,200,255,.06);border-color:rgba(0,200,255,.2)"><div class="bc-ico">🗺</div><h4 style="color:var(--E)">Trip Planner</h4><p>Plan long-distance journeys with automatic charging stop suggestions matched to your vehicle's range.</p></div>
+          <div class="bc" style="background:rgba(0,200,255,.06);border-color:rgba(0,200,255,.2)"><div class="bc-ico">🔋</div><h4 style="color:var(--E)">Battery Health Checks</h4><p>Book specialist battery inspections at certified EV workshops. Full written condition reports included.</p></div>
+          <div class="bc" style="background:rgba(0,200,255,.06);border-color:rgba(0,200,255,.2)"><div class="bc-ico">💚</div><h4 style="color:var(--E)">Green Finance</h4><p>EV-specific purchase loans at subsidised rates, home charger financing, and government incentive help.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:56px">
+      <h3 class="h3" style="margin-bottom:28px">OpenEV Exclusive Services</h3>
+      <div class="g3">
+        <div class="sc"><div class="sc-ico">📅</div><h4>Charger Slot Booking</h4><p>Pre-book charging slots at high-demand stations. Guaranteed availability — no arriving to find every charger occupied during peak times.</p><span class="sc-tag">EV Only</span></div>
+        <div class="sc"><div class="sc-ico">🏠</div><h4>Home Charger Installation</h4><p>Book a certified electrician for home EV charger fitting. CEB-compliant installation with a full warranty and ongoing aftercare plan included.</p><span class="sc-tag">Installation</span></div>
+        <div class="sc"><div class="sc-ico">🔌</div><h4>EV Spare Parts</h4><p>Dedicated EV spare parts section covering charging cables, accessories, and components for all major EV brands available in Sri Lanka.</p><span class="sc-tag">Parts</span></div>
+        <div class="sc"><div class="sc-ico">☀️</div><h4>Solar + Charger Bundle</h4><p>Install solar panels and a home EV charger together through one certified contractor. Calculate your payback period and apply for a combined green loan.</p><span class="sc-tag">Green Energy</span></div>
+        <div class="sc"><div class="sc-ico">🔄</div><h4>Battery Swap Network</h4><p>For two-wheelers — find battery swap stations for a zero wait-time exchange. Pay per swap or take an unlimited monthly swap subscription.</p><span class="sc-tag">2-Wheeler</span></div>
+        <div class="sc"><div class="sc-ico">📊</div><h4>Savings Dashboard</h4><p>Track your monthly savings versus petrol. View charging costs, total kilometres, and a running tally of your carbon footprint reduction over time.</p><span class="sc-tag">Savings</span></div>
+        <div class="sc"><div class="sc-ico">🚕</div><h4>EV Taxi & Ride Network</h4><p>Book electric taxi rides or join as an EV driver partner. Lower running costs, priority ride matching, and a green brand that attracts conscious travellers.</p><span class="sc-tag">Mobility</span></div>
+        <div class="sc"><div class="sc-ico">🏢</div><h4>Business Charging Revenue</h4><p>Hotels, offices, and malls can list private chargers and earn income from public use. We manage billing, maintenance, and all customer support on your behalf.</p><span class="sc-tag">B2B</span></div>
+        <div class="sc"><div class="sc-ico">🧑‍🏫</div><h4>EV Ownership Guides</h4><p>Free guides and workshops on buying, charging, home setup, and government processes — especially for first-time EV owners making the switch from petrol.</p><span class="sc-tag">Education</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INNOVATION -->
+<section class="dark-s">
+  <div class="wrap">
+    <div class="label">// Business Innovations</div>
+    <h2 class="h2" style="margin-bottom:16px">New Ideas That<br>Beat the Market</h2>
+    <p class="sub">Beyond the basics — OpenAuto introduces new business models and revenue streams that no other automotive platform in Sri Lanka has brought to market yet.</p>
+    <div class="g3">
+      <div class="sc"><div class="sc-ico">🎯</div><h4>Manufacturer Direct Deals</h4><p>Vehicle manufacturers can list exclusive launch offers and limited promotions directly to in-market OpenAuto buyers — bypassing traditional advertising costs entirely.</p><span class="sc-tag">OEM Direct</span></div>
+      <div class="sc"><div class="sc-ico">🔁</div><h4>All-Inclusive Vehicle Subscriptions</h4><p>Pay one monthly fee that covers the vehicle, insurance, servicing, and roadside cover. Upgrade or downgrade your vehicle choice every quarter with no penalties.</p><span class="sc-tag">New Model</span></div>
+      <div class="sc"><div class="sc-ico">🏅</div><h4>Mechanic Certification School</h4><p>Free and paid skills courses for mechanics on the platform. Certified mechanics earn trust badges, move up the search rankings, and unlock higher service rates.</p><span class="sc-tag">Upskilling</span></div>
+      <div class="sc"><div class="sc-ico">📦</div><h4>Parts Subscription Boxes</h4><p>Monthly subscription boxes of vehicle consumables — filters, wiper blades, bulbs, fluids — delivered before they run out based on your vehicle type and mileage.</p><span class="sc-tag">Recurring</span></div>
+      <div class="sc"><div class="sc-ico">💼</div><h4>Workshop in a Box</h4><p>A complete startup package for new workshop owners — OpenAuto branding, supplier connections, staff training, and platform listing — all for one fixed launch fee.</p><span class="sc-tag">Franchise</span></div>
+      <div class="sc"><div class="sc-ico">🛒</div><h4>Corporate Procurement Portal</h4><p>A dedicated purchasing portal for large organisations managing vehicle-related spending — vehicles, parts, services, and insurance — with full approval controls built in.</p><span class="sc-tag">Enterprise</span></div>
+      <div class="sc"><div class="sc-ico">🎪</div><h4>OpenAuto Expos & Events</h4><p>Nationwide vehicle expos, dealer trade days, and EV showcases — physical and online — giving manufacturers, dealers, and accessory brands direct access to buyers.</p><span class="sc-tag">Events</span></div>
+      <div class="sc"><div class="sc-ico">📰</div><h4>Automotive Media & Content</h4><p>Vehicle reviews, market news, price trackers, and buyer guides from our editorial team. Dealers and brands can sponsor content and reach targeted audiences affordably.</p><span class="sc-tag">Media</span></div>
+      <div class="sc"><div class="sc-ico">🤖</div><h4>Smart Chatbot Support</h4><p>Our automated assistant helps buyers find vehicles, compare options, calculate payments, and book services — available around the clock, no human agent required.</p><span class="sc-tag">Automation</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community">
+  <div class="wrap">
+    <div class="label">// Community & Loyalty</div>
+    <h2 class="h2" style="margin-bottom:16px">The OpenAuto<br>Community</h2>
+    <p class="sub">More than a marketplace — a community of drivers, mechanics, dealers, and investors building the future of automotive in Sri Lanka together.</p>
+    <div class="comm-grid">
+      <div class="cm"><div class="cm-ico">⭐</div><h5>AutoPoints Loyalty</h5><p>Earn points on every purchase, service, and referral. Redeem for parts, services, or cashback into your OpenWallet.</p></div>
+      <div class="cm"><div class="cm-ico">💬</div><h5>Community Forum</h5><p>Ask questions, share tips, and get answers from thousands of Sri Lankan car owners, mechanics, and specialists.</p></div>
+      <div class="cm"><div class="cm-ico">🤝</div><h5>Refer & Earn</h5><p>Invite friends, mechanics, or dealers. Earn Rs. 250 to Rs. 25,000 per successful referral based on account type.</p></div>
+      <div class="cm"><div class="cm-ico">📰</div><h5>News & Price Watch</h5><p>Latest automotive news, new model launches, price movement alerts, and exclusive market reports — free for all members.</p></div>
+      <div class="cm"><div class="cm-ico">🎓</div><h5>Driver Academy</h5><p>Safe driving guides, traffic law updates, EV tutorials, and licensing exam prep — all free in the member education centre.</p></div>
+      <div class="cm"><div class="cm-ico">🏆</div><h5>OpenAuto Awards</h5><p>Annual awards for the highest-rated workshops, best dealerships, and top mechanics — voted entirely by real verified customers.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL -->
+<section class="dark-s">
+  <div class="wrap">
+    <div class="label">// Global Expansion</div>
+    <h2 class="h2" style="margin-bottom:16px">Built for Sri Lanka.<br>Ready for the World.</h2>
+    <p class="sub">OpenAuto is built to expand. Our country franchise model lets operators anywhere launch OpenAuto locally with full platform and brand support from headquarters.</p>
+    <div class="g4">
+      <div class="bc"><div class="bc-ico">🇮🇳</div><h4>India — 2026</h4><p>Pilot in Tamil Nadu and Kerala through established dealership partnerships. Master franchise applications are now open.</p><ul><li>500+ service centres lined up</li><li>Tamil-language version ready</li><li>Local payment methods live</li></ul></div>
+      <div class="bc"><div class="bc-ico">🇧🇩</div><h4>Bangladesh — 2026</h4><p>Partnership discussions underway with major Dhaka dealer groups for integrated platform launch.</p><ul><li>Dhaka focus for phase one</li><li>Local finance integration</li><li>Ground team recruiting now</li></ul></div>
+      <div class="bc"><div class="bc-ico">🇦🇪</div><h4>UAE — 2027</h4><p>Targeting the Sri Lankan expat community and the wider GCC market, with OpenEV as the lead product.</p><ul><li>Multi-language support</li><li>GCC insurance integration</li><li>EV charging network focus</li></ul></div>
+      <div class="bc"><div class="bc-ico">🌏</div><h4>Own a Country Franchise</h4><p>Get exclusive rights to operate OpenAuto in your country with full platform, brand, and ongoing HQ support.</p><ul><li>Full platform licence included</li><li>HQ training programme</li><li>Localisation assistance</li><li>Proven revenue share model</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="label">// Plans & Pricing</div>
+    <h2 class="h2" style="margin-bottom:16px">Simple Pricing<br>For Everyone</h2>
+    <p class="sub">Start for free. Upgrade when you need more. No hidden fees, no lock-in contracts, and no surprise charges — ever.</p>
+    <div class="plan-grid">
+      <div class="plan">
+        <div class="plan-name">Basic</div>
+        <div class="plan-price">Free <span>/ month</span></div>
+        <ul class="plan-feats">
+          <li>1 vehicle profile</li>
+          <li>Browse marketplace & map</li>
+          <li>Book services & mechanics</li>
+          <li>Insurance comparison</li>
+          <li>Community forum access</li>
+          <li>Roadside SOS — 2 per month</li>
+          <li>AutoPoints — standard rate</li>
+        </ul>
+        <a href="#" class="btn btn-o" style="width:100%;justify-content:center;">Get Started Free</a>
+      </div>
+      <div class="plan best">
+        <div class="plan-badge">Most Popular</div>
+        <div class="plan-name">Pro Driver</div>
+        <div class="plan-price">Rs. 990 <span>/ month</span></div>
+        <ul class="plan-feats">
+          <li>3 vehicle profiles</li>
+          <li>Priority booking & support</li>
+          <li>Full service history records</li>
+          <li>Unlimited Roadside SOS</li>
+          <li>Annual maintenance plan discount</li>
+          <li>Instant loan & EMI access</li>
+          <li>AutoPoints — 2× multiplier</li>
+          <li>EV charger slot pre-booking</li>
+        </ul>
+        <a href="#" class="btn btn-p" style="width:100%;justify-content:center;">Start Free — 30 Days</a>
+      </div>
+      <div class="plan">
+        <div class="plan-name">Business / Fleet</div>
+        <div class="plan-price">Rs. 4,990 <span>/ month</span></div>
+        <ul class="plan-feats">
+          <li>Unlimited vehicle profiles</li>
+          <li>Full fleet management suite</li>
+          <li>Driver & fuel card management</li>
+          <li>Compliance renewal tracker</li>
+          <li>Corporate procurement access</li>
+          <li>Dedicated account manager</li>
+          <li>Monthly consolidated billing</li>
+          <li>Priority 24/7 support</li>
+        </ul>
+        <a href="#" class="btn btn-o" style="width:100%;justify-content:center;">Contact Sales</a>
+      </div>
+      <div class="plan">
+        <div class="plan-name">Dealer / Workshop</div>
+        <div class="plan-price">Rs. 2,490 <span>/ month</span></div>
+        <ul class="plan-feats">
+          <li>Verified business listing</li>
+          <li>Booking management tools</li>
+          <li>Inventory & parts listing</li>
+          <li>Customer CRM tools</li>
+          <li>Lead management inbox</li>
+          <li>Digital invoicing & receipts</li>
+          <li>Reputation management</li>
+          <li>Monthly advertising credits</li>
+        </ul>
+        <a href="#" class="btn btn-o" style="width:100%;justify-content:center;">Register Business</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-block">
+  <div class="wrap">
+    <div class="label" style="display:flex;justify-content:center">// Download the App</div>
+    <h2 class="h2" style="margin-bottom:16px">Start Your OpenAuto<br>Journey Today</h2>
+    <p style="color:var(--muted);font-size:1rem;max-width:480px;margin:0 auto;line-height:1.75;">Join 50,000+ Sri Lankan drivers, dealers, and businesses already using OpenAuto. Free to download, free to start.</p>
+    <div class="app-row">
+      <a href="#" class="app-card"><span class="app-ico">🍎</span><div class="app-txt"><div class="sm">Download on the</div><div class="lg">App Store</div></div></a>
+      <a href="#" class="app-card"><span class="app-ico">🤖</span><div class="app-txt"><div class="sm">Get it on</div><div class="lg">Google Play</div></div></a>
+      <a href="#" class="app-card"><span class="app-ico">🌐</span><div class="app-txt"><div class="sm">Open in</div><div class="lg">Web Browser</div></div></a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <div class="logo"><div class="logo-mark">OA</div><span class="logo-name">Open<em>Auto</em></span></div>
+      <p>Sri Lanka's most comprehensive automotive platform. Connecting drivers, mechanics, dealers, financiers, and investors in one unified ecosystem.</p>
+      <div class="foot-socials">
+        <a class="soc" href="#">f</a><a class="soc" href="#">in</a><a class="soc" href="#">𝕏</a><a class="soc" href="#">▶</a>
+      </div>
+    </div>
+    <div class="foot-col"><h6>Platform</h6><ul>
+      <li><a href="#">Spare Parts</a></li><li><a href="#">New Vehicles</a></li><li><a href="#">Used Vehicles</a></li>
+      <li><a href="#">Service Booking</a></li><li><a href="#">Roadside SOS</a></li><li><a href="#">Car Rental</a></li><li><a href="#">Driving Schools</a></li>
+    </ul></div>
+    <div class="foot-col"><h6>OpenEV</h6><ul>
+      <li><a href="#">Find Chargers</a></li><li><a href="#">Trip Planner</a></li><li><a href="#">Home Install</a></li>
+      <li><a href="#">Solar Bundle</a></li><li><a href="#">Battery Swap</a></li><li><a href="#">EV Finance</a></li><li><a href="#">EV Parts</a></li>
+    </ul></div>
+    <div class="foot-col"><h6>Business</h6><ul>
+      <li><a href="#">Dealer Portal</a></li><li><a href="#">Fleet Management</a></li><li><a href="#">Parts Wholesale</a></li>
+      <li><a href="#">Province Franchise</a></li><li><a href="#">Country Franchise</a></li><li><a href="#">Corporate Accounts</a></li><li><a href="#">Advertise With Us</a></li>
+    </ul></div>
+    <div class="foot-col"><h6>Company</h6><ul>
+      <li><a href="#">About OpenAuto</a></li><li><a href="#">Careers</a></li><li><a href="#">Press & Media</a></li>
+      <li><a href="#">Investor Relations</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Contact Us</a></li>
+    </ul></div>
+  </div>
+  <div class="foot-bar">
+    <div>© 2025 OpenAuto (Pvt) Ltd. Registered in Sri Lanka. All rights reserved.</div>
+    <div class="foot-certs">
+      <span class="cert">SEC Licensed</span><span class="cert">CBSL Registered</span><span class="cert">TRCSL Certified</span><span class="cert">ISO 27001</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function mode(m){
+  const B=document.body,bA=document.getElementById('bA'),bE=document.getElementById('bE');
+  const lm=document.getElementById('lm'),le=document.getElementById('le');
+  const hp=document.getElementById('hp'),pt=document.getElementById('pt');
+  const hw=document.getElementById('hw'),hd=document.getElementById('hd');
+  if(m==='ev'){
+    B.classList.add('ev-mode');
+    bE.classList.add('mp-ev');bA.classList.remove('mp-auto');
+    le.textContent='EV';lm.textContent='EV';
+    pt.textContent="Sri Lanka's #1 EV Platform";
+    hw.textContent='Charge';
+    hd.textContent='The complete electric vehicle ecosystem for Sri Lanka — find chargers, buy EV parts, book EV-specialist mechanics, plan long-distance trips, and access green finance. Zero emissions. Zero compromise.';
+  } else {
+    B.classList.remove('ev-mode');
+    bA.classList.add('mp-auto');bE.classList.remove('mp-ev');
+    le.textContent='Auto';lm.textContent='OA';
+    pt.textContent="Sri Lanka's #1 Automotive Platform";
+    hw.textContent='Drive';
+    hd.textContent='The complete automotive ecosystem for Sri Lanka — buy, sell, service, finance, insure, and manage every vehicle need in one place. Built for drivers, dealers, and businesses ready to grow.';
+  }
+}
+document.querySelectorAll('.st').forEach(t=>{
+  t.addEventListener('click',()=>{document.querySelectorAll('.st').forEach(x=>x.classList.remove('on'));t.classList.add('on');});
+});
+document.querySelectorAll('.rz').forEach(r=>{
+  r.addEventListener('click',()=>{document.querySelectorAll('.rz').forEach(x=>x.classList.remove('on'));r.classList.add('on');});
+});
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.style.opacity='1';x.target.style.transform='translateY(0)';}});},{threshold:.08});
+document.querySelectorAll('.sc,.bc,.plan,.cm,.ff,.hf-card,.step').forEach(el=>{
+  el.style.opacity='0';el.style.transform='translateY(22px)';
+  el.style.transition='opacity .55s ease,transform .55s ease';
+  obs.observe(el);
+});
+window.addEventListener('scroll',()=>{
+  document.querySelector('nav').style.boxShadow=window.scrollY>60?'0 4px 40px rgba(0,0,0,.5)':'none';
+});
+</script>
+</body>
+</html>
